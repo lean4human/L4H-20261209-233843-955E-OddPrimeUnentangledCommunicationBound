@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233843-955E-OddPrimeUnentangledCommunicationBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be an odd prime. Alice and Bob receive inputs $x=(x_0,x_1)$ and $y=(y_0,y_1)$ in $\\mathbb{F}_d^2$ and each send one $d$-dimensional quantum message to Charlie. Charlie receives $z\\in\\{0,\\ldots,d\\}$ and outputs $c\\in\\mathbb{F}_d$. The three inputs are independent and uniform. A run succeeds when $c=w_z(x,y)$, where\n$$\nw_z(x,y)=\n\\begin{cases}\nx_1+y_1-2z(x_0-y_0), & 0\\le z<d,\\\\\nx_0-y_0, & z=d.\n\\end{cases}\n$$\nThe winning values are computed in $\\mathbb{F}_d$. The average success probability is\n$$\nR_d=\\frac{1}{d^4(d+1)}\n\\sum_{x,y\\in\\mathbb{F}_d^2}\\sum_{z=0}^{d}\np\\bigl(c=w_z(x,y)\\mid x,y,z\\bigr).\n$$\nDoes every strategy without shared entanglement satisfy $R_d\\le 2/(d+1)$, with equality attained by some such strategy in every odd prime dimension?",
+          "title": "Bakhshinezhad–Mehboudi–Roch i Carceller–Tavakoli Conjecture 1 on odd-prime communication without shared entanglement",
+          "value": "The sharp bound gives a threshold above which the observed score certifies shared entanglement. Together with Proposition 3, it certifies states with maximally entangled fraction $\\operatorname{EF}_d>1/d$ in every odd prime dimension."
+        },
+        "zh": {
+          "statement": "设 $d$ 为奇素数。Alice 和 Bob 分别收到 $\\mathbb{F}_d^2$ 中的输入 $x=(x_0,x_1)$ 和 $y=(y_0,y_1)$，各向 Charlie 发送一条 $d$ 维量子消息。Charlie 收到 $z\\in\\{0,\\ldots,d\\}$，输出 $c\\in\\mathbb{F}_d$。三个输入独立且均匀分布。当 $c=w_z(x,y)$ 时获胜，其中\n$$\nw_z(x,y)=\n\\begin{cases}\nx_1+y_1-2z(x_0-y_0), & 0\\le z<d,\\\\\nx_0-y_0, & z=d.\n\\end{cases}\n$$\n获胜所需的输出在 $\\mathbb{F}_d$ 中计算。平均成功概率为\n$$\nR_d=\\frac{1}{d^4(d+1)}\n\\sum_{x,y\\in\\mathbb{F}_d^2}\\sum_{z=0}^{d}\np\\bigl(c=w_z(x,y)\\mid x,y,z\\bigr).\n$$\n对每个奇素数维数，是否所有无共享纠缠的策略都满足 $R_d\\le 2/(d+1)$，并且存在达到等号的策略？",
+          "title": "Bakhshinezhad、Mehboudi、Roch i Carceller 与 Tavakoli 关于无共享纠缠的奇素数维通信的猜想 1",
+          "value": "这个最优界给出共享纠缠的认证阈值。结合命题 3，在每个奇素数维数都可认证最大纠缠分数满足 $\\operatorname{EF}_d>1/d$ 的态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pharnam Bakhshinezhad",
+          "Mohammad Mehboudi",
+          "Carles Roch i Carceller",
+          "Armin Tavakoli"
+        ],
+        "locator": "arXiv:2401.00796v2. §VI, Conjecture 1 and Eq. (29), p. 7. The task and attaining strategy are on p. 6, Eqs. (27)–(28). The unassisted model is in §V, Eq. (19), p. 5.",
+        "path": "README.md",
+        "prior_credit": "The paper gives a classical strategy attaining 2/(d + 1) and reports numerical searches for d = 3 and 5. TrureTuring proves the sharp bound in all odd prime dimensions, including shared classical randomness, in D5.S3.QuantumBounds.UnentangledOddPrimeCommunication.result at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "revision": "da258208c215aeccb0b9d3f596719ede17b22b7a",
+        "sha256": "75ed19b99cbd6505061fe3abda4de5f9e7d75ac062d4e4b42717b6ec5c40ba37"
+      },
+      "state": "preparing",
+      "target_digest": "70aa2fab8012ed50a7c5f0775f5d9d3194d0e870cca3816f3c35e9717ce511b4"
+    }
+  }
 }
