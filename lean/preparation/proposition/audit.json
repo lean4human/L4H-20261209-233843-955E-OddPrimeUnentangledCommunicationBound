@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest included dimension is 3. The separate qubit analysis in Section V and Appendix B is outside Conjecture 1.",
+      "clause": "odd-prime-domain",
+      "conclusion": "The fixed-strategy and mixture upper bounds and the existence of an attaining strategy apply under the same outer dimension binder.",
+      "definitions": "The prime modulus identifies ZMod d with the field of d elements. Alice and Bob each have a pair of coordinates in this field.",
+      "dependencies": "Mathlib supplies Nat.Prime, Odd, NeZero and ZMod. The frozen target imports Mathlib and supplies all task-specific definitions.",
+      "hypotheses": "Primality and oddness are explicit. The NeZero instance follows from hp.ne_zero and introduces no extra condition on d.",
+      "nonvacuity": "The dimension domain contains 3 and every larger odd prime. Valid strategies exist at each such dimension.",
+      "quantifiers": "The outer binder ranges over every natural d with Nat.Prime d and Odd d, including all such d beyond the numerical examples.",
+      "scope_and_credit": "The odd-prime quantifier comes from the four paper authors in Section VI, page 7, Conjecture 1, and the task setup on page 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At some 0 the winning value is x₁+y₁. At none it is x₀−y₀. These two settings remain distinct in the average.",
+      "clause": "input-output-and-win",
+      "conclusion": "The two phases sum to x₁+y₁−2t(x₀−y₀) at some t and to x₀−y₀ at none, exactly the two branches of Eq. (27).",
+      "definitions": "Option (ZMod d) represents the d ordinary labels by some t and the special label d by none. A win selects one output in ZMod d.",
+      "dependencies": "The rule uses products of residue fields, the Option eliminator and residue arithmetic. The phases supply the winning index used by score.",
+      "hypotheses": "Both coordinates and all expressions in the winning value use arithmetic modulo the prime d, while the original setting labels distinguish 0 from d.",
+      "nonvacuity": "Every input triple has a designated output residue. Each setting and each sender pair appears in the finite sums.",
+      "quantifiers": "The rule is defined for every pair of two-coordinate sender inputs and each of Charlie’s d+1 setting labels.",
+      "scope_and_credit": "The task and both winning branches are defined by the paper authors in Section VI, page 6, Eq. (27).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both rank-one states and the maximally mixed state satisfy the encoding conditions. No rank or diagonality restriction is imposed.",
+      "clause": "sender-encodings",
+      "conclusion": "The bound ranges over arbitrary such local encodings, including mixed states. The joint incoming state at a fixed strategy is their tensor product.",
+      "definitions": "The codomain of each encoding is a complex matrix indexed by Fin d in both positions, representing a d-dimensional quantum message.",
+      "dependencies": "The local Valid definition uses Mathlib positive semidefiniteness and Matrix.trace. The score uses tensor to combine the messages.",
+      "hypotheses": "PosSemidef specifies a positive semidefinite density matrix, and the matrix trace equals one for each message.",
+      "nonvacuity": "For every eligible d, the constant encoding I_d divided by d is a positive semidefinite trace-one example for each sender.",
+      "quantifiers": "Valid checks Alice’s encoding for every x and Bob’s encoding for every y. Each encoding is a function of its own input.",
+      "scope_and_credit": "Section V, page 5, Eq. (19) describes the local states. The page 6 optimization explicitly varies all such local quantum states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The completeness constraint applies also to the special setting none. A zero effect is permitted when the other effects complete the POVM.",
+      "clause": "joint-povm",
+      "conclusion": "The same family M is used when the score selects the effect associated with the winning output. No factorization of M is required.",
+      "definitions": "Effects are matrices on the joint Fin (d*d) space. Matrix 1 in the normalization is the identity on that whole space.",
+      "dependencies": "The target uses Mathlib matrices and finite sums over ZMod d. The tensor reindexing puts both messages in the same joint basis as M.",
+      "hypotheses": "Every effect is positive semidefinite and their sum is the identity separately at each z. The effects may be entangled.",
+      "nonvacuity": "The uniform POVM with each effect I_{d²}/d is available at every setting and gives an admissible example.",
+      "quantifiers": "For each of Charlie’s setting labels, there is one effect for every output c in the d-element field.",
+      "scope_and_credit": "The joint measurement freedom is explicit in Section V, page 5, following Eq. (19), and in the page 6 optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same conditional law applies at none and each some t. A zero effect gives zero probability for its output.",
+      "clause": "born-probability",
+      "conclusion": "Taking the real part after the trace preserves the Born probability. Summing the probabilities over outputs yields one by POVM completeness.",
+      "definitions": "The tensor is a Kronecker product reindexed along finProdFinEquiv. The conditional probability is the trace of its product with the selected effect.",
+      "dependencies": "The correspondence uses Matrix.kronecker, Matrix.reindex, finProdFinEquiv and Matrix.trace, with the real-part projection into ℝ.",
+      "hypotheses": "Positive semidefinite trace-one messages and a positive semidefinite complete POVM make the Born trace real and nonnegative.",
+      "nonvacuity": "The positive trace-one strategy space gives bona fide probabilities. With the uniform POVM every output has probability 1/d.",
+      "quantifiers": "For every fixed input triple and every output, Eq. (19) gives its probability. The score evaluates it at c equal to the winning residue.",
+      "scope_and_credit": "The product-state Born law is Eq. (19) in Section V, page 5. Its use at the winning output is Eq. (28).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalizer is strictly positive at all allowed d. Each ordinary setting and the special setting occurs exactly once per pair of sender inputs.",
+      "clause": "uniform-score",
+      "conclusion": "The real-valued score is the same uniform mean as Eq. (28). The output c is selected by win, so there is no extra output sum.",
+      "definitions": "There are d² choices for each sender and d+1 choices for Charlie. Their product is the denominator d⁴(d+1).",
+      "dependencies": "Lean sums over (ZMod d × ZMod d) twice and Option (ZMod d) once, using the local win and tensor definitions.",
+      "hypotheses": "For each triple, the summand is the Born probability of the designated winning output, computed with a fixed valid strategy.",
+      "nonvacuity": "The ranges are finite and nonempty. All valid strategies yield a real score in the unit interval.",
+      "quantifiers": "The sum runs over both independently uniform sender input pairs and Charlie’s independently uniform setting.",
+      "scope_and_credit": "Eq. (28) on page 6 of Section VI supplies the score and its normalization, and Eq. (27) supplies the event.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All odd primes belong to the claim. The paper’s numerical trials at 3 and 5 motivate the conjecture, while its distinct qubit proof belongs to Section V.",
+      "clause": "fixed-strategy-upper-bound",
+      "conclusion": "The inequality is score ≤ 2/(d+1), with the same direction and real denominator as the sharp maximum asserted in Eq. (29).",
+      "definitions": "The real score is the uniform probability of success, computed using the tensor product of the two independently prepared messages.",
+      "dependencies": "This clause uses the local Valid and score definitions. It has no added conditions from the upstream proof or from the numerical search.",
+      "hypotheses": "Valid includes local density conditions and arbitrary joint POVM conditions. Absence of shared entanglement is expressed by the product messages.",
+      "nonvacuity": "Valid strategies are available at each d, and the source gives an attaining one. The universal bound has substantive instances.",
+      "quantifiers": "For each odd prime d and every choice of α, β and M, validity implies the upper bound on that particular fixed strategy.",
+      "scope_and_credit": "The upper bound is conjectured by the paper authors on page 7. The identified TrureTuring result proves this conjunct at the pinned revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For L=0 the empty weights sum to zero, so normalization excludes it. Zero weights in a nonempty family and singleton weights are allowed.",
+      "clause": "shared-classical-randomness",
+      "conclusion": "The weighted mean retains the upper bound 2/(d+1). Attainment among fixed strategies gives the same maximum when randomization is available.",
+      "definitions": "The shared index is independent of the inputs. The score is the finite sum of q l times the fixed score at the selected index.",
+      "dependencies": "The finite convention is explicit in the frozen manuscript. Even if shared randomness is modeled by averaging over a general input-independent distribution, the pointwise upper bound and the fixed attaining strategy give the same optimal value.",
+      "hypotheses": "Each q l is nonnegative and the weights sum to one. Each selected strategy separately has product messages with a valid joint POVM.",
+      "nonvacuity": "L=1 and its unique weight one realize any fixed valid strategy as a mixed strategy, including the source’s attaining example.",
+      "quantifiers": "For every finite size L and probability weight function q, the same index l selects α, β and M, and validity holds at every index.",
+      "scope_and_credit": "The shared-randomness permission is stated on page 5 before Eq. (19). TrureTuring explicitly proves the finite mixture conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The special setting contributes one, and all ordinary settings including zero contribute 1/d each. The probability average is over d+1 settings.",
+      "clause": "attainment",
+      "conclusion": "The page 6 classical protocol succeeds surely in the special setting and uses uniform output in all d ordinary settings, attaining 2/(d+1).",
+      "definitions": "The witness uses the same local matrix encodings, joint POVM space and real score as the upper-bound clause.",
+      "dependencies": "The existential clause uses Valid and score directly. The cited upstream result closes it with classical_valid and classical_score.",
+      "hypotheses": "The witness must satisfy Valid and attain the score exactly. The paper sends x₀ and y₀ as classical symbols using d orthogonal messages.",
+      "nonvacuity": "Page 6 exhibits a strategy, and the upstream result supplies classicalEncoding and classicalMeasurement together with validity and the exact score.",
+      "quantifiers": "An existential valid fixed strategy is required separately in each odd prime dimension, within the universal dimension quantifier.",
+      "scope_and_credit": "The authors supply attainment on page 6, and TrureTuring formalizes it. The distinct upper-bound contribution settles their Conjecture 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e455b3266c8a9eed5c590f96a2ffc7f693af55fb62df331c0fe2f0762594b585",
+  "repository": "lean4human/L4H-20261209-233843-955E-OddPrimeUnentangledCommunicationBound",
+  "reviewer_operation": "site-review-m-YtxTqIrx3R0LOfgyjhvPyQfFE5WpQzmNroQ7eBErw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited dimension, input and output domains, both winning branches, trace-one positive semidefinite messages, arbitrary complete joint POVMs, Born law and uniform normalization account for the whole game in Eqs. (19), (27) and (28). The fixed and shared-randomness clauses assert the universal upper bound of Eq. (29) and the existential clause records the attaining strategy from page 6. The statement belongs to the authors’ Conjecture 1, and the pinned TrureTuring result supplies the later formal proof.",
+  "source_digest": "75ed19b99cbd6505061fe3abda4de5f9e7d75ac062d4e4b42717b6ec5c40ba37",
+  "target_id": "proposition"
+}
