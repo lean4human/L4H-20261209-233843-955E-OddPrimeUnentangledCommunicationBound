@@ -24,6 +24,30 @@
           "value": "这个最优界给出共享纠缠的认证阈值。结合命题 3，在每个奇素数维数都可认证最大纠缠分数满足 $\\operatorname{EF}_d>1/d$ 的态。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension 3 is included. Dimension 2 has a separate proof in the paper. The labels 0 and d correspond to some 0 and none. An empty mixture cannot have weight sum one.",
+        "correspondence": {
+          "conclusion": "Every valid fixed strategy and every normalized finite mixture has a score at most 2/(d+1), and in each eligible dimension some valid fixed strategy has exactly that score.",
+          "correspondence": "I compared the archived paper text, the recorded bilingual publication payload and the README at the fixed commit with the exact Target.lean bytes. The resulting obligations have exact manuscript and Lean anchors.",
+          "definitions": "ZMod d models the field. Option (ZMod d) adds the separate setting d. The phases define the winning residue, and the reindexed Kronecker product and Born trace define score.",
+          "hypotheses": "Every sender input has a positive semidefinite complex matrix of trace one. Each setting has an arbitrary joint positive semidefinite POVM with completeness. Shared randomization uses a common input-independent index.",
+          "reviewer": "site-review-m-YtxTqIrx3R0LOfgyjhvPyQfFE5WpQzmNroQ7eBErw",
+          "scope": "The target is the original open conjecture as posed in arXiv:2401.00796v2, with the authors’ attaining strategy included for sharpness. Proposition 3 supplies a certification consequence and is a separate theorem.",
+          "source_statement": "Section VI, page 7, Conjecture 1 and Eq. (29) assert the maximum for every odd prime d. Eqs. (19), (27) and (28) and the page 6 attaining strategy fix the model, game and score."
+        },
+        "dependencies": "Target.lean imports Mathlib. The original model and score are Eqs. (19), (27) and (28). The separate citation proof imports the pinned TrureTuring module whose claim unfolds to the same target.",
+        "domains": "The dimension is a natural odd prime. Sender inputs are ordered pairs of residues, Charlie’s setting has d+1 labels, the output is a residue and the score is real.",
+        "evidence": {
+          "audit_sha256": "24554426e2d71721d2ae1c367dd61d77fed87acf46d11efd4bfcdd586fe15539",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e455b3266c8a9eed5c590f96a2ffc7f693af55fb62df331c0fe2f0762594b585"
+        },
+        "nonvacuity": "Admissible strategies exist at all allowed dimensions. The classical strategy on page 6 ensures that the sharp maximum is achieved, and a singleton random index represents each fixed strategy.",
+        "preparer": "site-publication-da258208c215aeccb0b9d3f596719ede17b22b7a",
+        "reviewer": "site-review-m-YtxTqIrx3R0LOfgyjhvPyQfFE5WpQzmNroQ7eBErw",
+        "source_sha256": "75ed19b99cbd6505061fe3abda4de5f9e7d75ac062d4e4b42717b6ec5c40ba37",
+        "target_digest": "70aa2fab8012ed50a7c5f0775f5d9d3194d0e870cca3816f3c35e9717ce511b4"
+      },
       "source": {
         "authors": [
           "Pharnam Bakhshinezhad",
@@ -37,7 +61,7 @@
         "revision": "da258208c215aeccb0b9d3f596719ede17b22b7a",
         "sha256": "75ed19b99cbd6505061fe3abda4de5f9e7d75ac062d4e4b42717b6ec5c40ba37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "70aa2fab8012ed50a7c5f0775f5d9d3194d0e870cca3816f3c35e9717ce511b4"
     }
   }
